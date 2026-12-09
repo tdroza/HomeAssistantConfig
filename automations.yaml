@@ -210,19 +210,28 @@
     - media_player.kodi_pi
     - media_player.kodi_halo
     - media_player.halo
-    to: playing
+    to:
+    - playing
     id: kodi
     trigger: state
+    for:
+      hours: 0
+      minutes: 0
+      seconds: 20
+    alias: Living Room Projector
   - entity_id:
     - media_player.living_room_tv
-    to: playing
+    to:
+    - playing
     id: chromecast
     trigger: state
     enabled: true
-  conditions:
-  - condition: state
-    entity_id: light.living_room
-    state: 'on'
+    alias: Bedroom Projector
+    for:
+      hours: 0
+      minutes: 0
+      seconds: 20
+  conditions: []
   actions:
   - choose:
     - conditions:
@@ -242,8 +251,15 @@
           entity_id: light.living_room
         action: light.turn_on
     - conditions:
-      - condition: trigger
-        id: kodi
+      - condition: and
+        conditions:
+        - condition: trigger
+          id: kodi
+        - condition: light.is_on
+          target:
+            entity_id: light.living_room
+          options:
+            for: 00:00:00
       sequence:
       - data:
           brightness_pct: 15
@@ -252,17 +268,24 @@
           entity_id: light.living_room
         action: light.turn_on
     - conditions:
-      - condition: trigger
-        id: chromecast
+      - condition: and
+        conditions:
+        - condition: trigger
+          id: chromecast
+        - condition: light.is_on
+          target:
+            entity_id: light.main_bedroom_light_group
+          options:
+            for: 00:00:00
       sequence:
       - data:
-          brightness_pct: 40
+          brightness_pct: 15
         action: light.turn_on
         target:
           entity_id: light.main_bedroom_light_group
     default: []
 - id: '1580937548623'
-  alias: 'Kodi: Brighten lights when stop playing'
+  alias: 'TV: Brighten lights when stop playing'
   description: ''
   triggers:
   - entity_id:
@@ -279,6 +302,7 @@
       seconds: 0
     trigger: state
     id: kodi
+    alias: Living room paused
   - entity_id:
     - media_player.living_room_tv
     from:
@@ -291,6 +315,7 @@
       seconds: 0
     trigger: state
     id: chromecast
+    alias: Bedroom paused
   - entity_id:
     - media_player.living_room_tv
     from:
@@ -303,6 +328,7 @@
       seconds: 2
     trigger: state
     id: chromecast
+    alias: Bedroom idle
   - entity_id:
     - media_player.kodi_pi
     - media_player.halo
@@ -317,6 +343,7 @@
       seconds: 2
     trigger: state
     id: kodi
+    alias: Living room idle
   - entity_id:
     - media_player.kodi_pi
     - media_player.halo
@@ -327,6 +354,7 @@
     - idle
     trigger: state
     id: kodi
+    alias: Living room paused to idle
   - entity_id:
     - media_player.living_room_tv
     from:
@@ -335,16 +363,21 @@
     - idle
     trigger: state
     id: chromecast
-  conditions:
-  - condition: state
-    entity_id: light.living_room
-    state: 'on'
+    alias: Bedroom paused to idle
+  conditions: []
   actions:
   - choose:
     - conditions:
-      - condition: trigger
-        id:
-        - kodi
+      - condition: and
+        conditions:
+        - condition: trigger
+          id:
+          - kodi
+        - condition: light.is_on
+          target:
+            entity_id: light.living_room
+          options:
+            for: 00:00:00
       sequence:
       - data:
           brightness: 200
@@ -353,9 +386,16 @@
           entity_id:
           - light.living_room
     - conditions:
-      - condition: trigger
-        id:
-        - chromecast
+      - condition: and
+        conditions:
+        - condition: trigger
+          id:
+          - chromecast
+        - condition: light.is_on
+          target:
+            entity_id: light.main_bedroom
+          options:
+            for: 00:00:00
       sequence:
       - data:
           brightness: 200
