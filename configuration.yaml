@@ -43,4 +43,5 @@ homeassistant:
   allowlist_external_dirs:
     - /tmp
     - /config/www/cams
+    - /config/media
 hive_patch:

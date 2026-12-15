@@ -1623,7 +1623,7 @@
       minutes: 0
       seconds: 10
     id: phone
-    enabled: false
+    enabled: true
     trigger: device
   - type: power
     device_id: b7ab635f3051f3c87e93b4b497b470ea
@@ -1635,7 +1635,7 @@
       minutes: 1
       seconds: 0
     id: watch
-    enabled: false
+    enabled: true
     trigger: device
   conditions:
   - condition: or
@@ -4600,11 +4600,11 @@
 - id: '1713194068751'
   alias: 'OEPL: Quotes'
   description: ''
-  trigger:
-  - platform: state
-    entity_id:
+  triggers:
+  - entity_id:
     - sensor.quotes
-  condition:
+    trigger: state
+  conditions:
   - condition: time
     after: 09:00:00
     before: '19:00:00'
@@ -4614,9 +4614,8 @@
     - wed
     - thu
     - fri
-  action:
-  - service: open_epaper_link.drawcustom
-    data:
+  actions:
+  - data:
       dry-run: false
       background: white
       rotate: '{{180 if now().day < 15 else 0 }}'
@@ -4640,7 +4639,7 @@
         max_width: 250
         value: '{{state_attr(''sensor.quotes'',''quote'')}}'
         color: black
-        font: ../../media/CourierPrime-Regular.ttf
+        font: /config/media/CourierPrime-Regular.ttf
       - type: text
         x: 296
         y: 3
@@ -4648,9 +4647,10 @@
         anchor: rt
         value: '{{state_attr(''sensor.quotes'',''author'')}}'
         color: black
-        font: ../../media/CourierPrime-Regular.ttf
+        font: /config/media/CourierPrime-Regular.ttf
     target:
       entity_id: open_epaper_link.0000021f40f13b1f
+    action: open_epaper_link.drawcustom
   mode: single
 - id: '1713342045966'
   alias: 'Solax: Reset battery charge target at 4pm'
@@ -4911,7 +4911,7 @@
       payload:
       - type: text
         value: '{{ '''' if days_until_xmas <=0 else days_until_xmas }}'
-        font: ../../media/GothamRnd-Bold.ttf
+        font: /config/media/GothamRnd-Bold.ttf
         x: 64
         y: '{{ 168 if days_until_xmas > 99 else 160 | int }}'
         size: '{{ 60 if days_until_xmas > 99 else 84 | int }}'
@@ -4932,7 +4932,7 @@
         value: "{% if days_until_xmas > 0 %}\n  {{ (\"Days\" if days_until_xmas >
           1 else \"Day\") | string + \" 'til\"}} \n{% else %} \n  Merry\n{% endif
           %}"
-        font: ../../media/GothamRnd-Bold.ttf
+        font: /config/media/GothamRnd-Bold.ttf
         x: 64
         y: 230
         size: 24
@@ -4940,7 +4940,7 @@
         anchor: mt
       - type: text
         value: Christmas
-        font: ../../media/GothamRnd-Bold.ttf
+        font: /config/media/GothamRnd-Bold.ttf
         x: 64
         size: 24
         color: black
