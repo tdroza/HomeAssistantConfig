@@ -1734,7 +1734,7 @@
       entity_id:
       - light.reubens_ceiling
       - light.sebs_ceiling
-    enabled: true
+    enabled: false
     action: light.turn_on
   - data:
       transition: 600
@@ -4347,9 +4347,7 @@
     enabled: false
   conditions: []
   actions:
-  - target:
-      device_id: 4dcff1fa335fcf1c0c022551b4ba3b2d
-    data:
+  - data:
       background: white
       rotation: 0
       dry-run: false
@@ -4397,6 +4395,8 @@
           |as_timestamp()| timestamp_custom(''%H:%M'')}}-{{state_attr(''sensor.octopus_energy_electricity_22l3131941_2380000814991_current_rate'',''end'')
           |as_timestamp()| timestamp_custom(''%H:%M'')}}'
     action: open_epaper_link.drawcustom
+    target:
+      device_id: c372ddbd25dba3bc415cc27b2394b34a
   mode: queued
   max: 3
 - id: '1702637553110'
@@ -5836,3 +5836,23 @@
         timeout: '{{minutes | int * 60}}
 
           '
+- id: '1797621199276'
+  alias: Turn on Xmas lights at 07:00 and dusk
+  description: ''
+  triggers:
+  - at: 07:00
+    trigger: time
+  - entity_id: sun.sun
+    below: '-2'
+    attribute: elevation
+    trigger: numeric_state
+  conditions: []
+  actions:
+  - alias: ''
+    data:
+      brightness: 180
+    action: light.turn_on
+    target:
+      entity_id:
+      - light.xmas_light_group
+  mode: single

@@ -3134,6 +3134,12 @@
                       "name": "Tom's blanket",
                       "icon": "mdi:radiator",
                       "vertical": false,
+                      "tap_action": {
+                        "action": "toggle"
+                      },
+                      "hold_action": {
+                        "action": "more-info"
+                      },
                       "features_position": "bottom"
                     },
                     {
